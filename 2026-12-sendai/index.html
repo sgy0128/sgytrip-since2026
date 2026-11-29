@@ -21,7 +21,8 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap"></noscript>
 
 <!-- 地圖：MapLibre GL（向量地圖）＋ OpenFreeMap（免金鑰）＋ OSRM（實際道路路線） -->
-<!-- 地圖元件（約 800KB）不在開頁時載入：頁面載入完 1.5 秒後才在背景載入，或第一次按「路線預覽」時才載入（見 loadMapLib） -->
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" media="print" onload="this.media='all'">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
 
 <style>
   :root {
@@ -504,6 +505,43 @@ footer span{background:none}
   .ticket::before { left: -9px; top: calc(100% - var(--stubh) - 9px); }
   .ticket::after { left: auto; right: -9px; bottom: auto; top: calc(100% - var(--stubh) - 9px); }
 }
+/* ===== 手機版機票 G1：大代碼＋時間列＋膠囊＋條碼票根 ===== */
+@media (max-width: 560px) {
+  .ticket { --stubh: 82px; box-shadow: 0 8px 22px rgba(42,53,80,.1); }
+  .tk-head { padding: 11px 16px; font-size: .78rem; letter-spacing: .08em; }
+  .tk-head b { font-size: .86rem; letter-spacing: .08em; }
+  .tk-body { padding: 14px 16px 14px; background-image: none; }
+  .code b { font-size: 2.7rem; font-weight: 600; letter-spacing: .03em; }
+  .code span { font-size: .72rem; opacity: .75; margin-top: 6px; }
+  .codes { align-items: flex-end; }
+  .fly { padding-bottom: 22px; }
+  .fields { grid-template-columns: 1fr auto 1fr; gap: 6px 8px; margin-top: 4px; padding-top: 10px; border-top: 0; }
+  .fields div:nth-child(1) { order: 1; }
+  .fields div:nth-child(3) { order: 2; align-items: center; text-align: center; }
+  .fields div:nth-child(2) { order: 3; align-items: flex-end; text-align: right; }
+  .fields div:nth-child(4) { order: 4; grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 8px; margin-top: 6px;
+    background: #EEF3F7; border-radius: 999px; padding: 6px 14px; width: max-content; }
+  .fields div:nth-child(4) strong { margin-top: 0; font-size: .9rem; }
+  .fields strong { font-size: 1.02rem; }
+  .ticket .stub { padding: 0 16px; gap: 12px; border-top: 2px dashed rgba(44,66,111,.28); }
+  .stub .fn { font-size: 1.15rem; }
+  .pdf417.h { height: 46px; padding: 8px 10px; box-sizing: border-box; height: 56px; background: #fff; border: 1px dashed #c9d3de; border-radius: 12px; }
+}
+/* ===== 景點天氣 ===== */
+.wx{margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--edge)}
+.wx h4{margin:0 0 10px;font-family:var(--mincho);font-size:.95rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ai)}
+.wx h4 small{font-family:inherit;font-weight:400;font-size:.72rem;color:var(--sumi-2)}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.wx-c{border-radius:14px;background:#EEF3F7;padding:10px 12px;min-width:0}
+.wx-n{font-size:.82rem;font-weight:700;display:flex;justify-content:space-between;gap:6px}
+.wx-n i{font-style:normal;font-weight:400;font-size:.68rem;color:var(--sumi-2);white-space:nowrap}
+.wx-t{display:flex;align-items:baseline;gap:6px;margin:4px 0 2px;font-family:var(--mincho)}
+.wx-t b{font-size:1.7rem;line-height:1;color:var(--shu)}
+.wx-t span{font-size:1rem;color:var(--ai)}
+.wx-t em{font-style:normal;font-size:1.2rem;margin-left:auto}
+.wx-d{font-size:.74rem;color:var(--sumi-2);line-height:1.6}
+.wx-msg{font-size:.82rem;color:var(--sumi-2)}
+.wx-msg button{border:0;background:none;color:var(--ai);text-decoration:underline;font:inherit;padding:4px 0;cursor:pointer}
 .info-in .src { display: inline-block; padding: 6px 0; }
 /* ===== 地圖頁面強化 ===== */
 .sheet-title { min-width: 0; }
@@ -676,14 +714,6 @@ footer span{background:none}
   .side .stop-detail { flex: none; width: 290px; margin-top: 0; max-height: none; align-self: stretch; }
   .side .stop-detail.empty { display: flex; border-style: dashed; border-color: var(--edge); box-shadow: none; background: rgba(255,255,255,.55); }
 }
-
-
-.opt-ico b { font-family: var(--mincho); font-size: 1.15rem; }
-@media (max-width: 560px) { .tools { gap: 6px; } .tools .btn { padding-left: 10px; padding-right: 10px; } }
-
-.export-box { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.export-box small { font-size: .74rem; opacity: .8; letter-spacing: 0; line-height: 1.5; max-width: 260px; }
-footer { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
@@ -827,12 +857,8 @@ footer { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
 </main>
 
-<footer id="export">
+<footer>
   <span>良い旅を</span>
-  <div class="export-box">
-    <button class="btn ghost" id="export-xlsx" type="button">匯出行程 Excel（.xlsx）</button>
-    <small>想改成自己的版本？匯出後在 Excel 修改即可</small>
-  </div>
 </footer>
 
 <nav class="qnav" id="qnav" aria-label="快速導覽">
@@ -841,7 +867,6 @@ footer { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     <li><a href="#h-days"><span class="n">貳</span>每日行程</a></li>
     <li><a href="#h-stay"><span class="n">參</span>住宿・租車</a></li>
     <li><a href="#h-prep"><span class="n">肆</span>行前準備</a></li>
-    <li><a href="#export"><span class="n">匯</span>匯出 Excel</a></li>
     <li><a href="https://sgy0128.github.io/sgytrip-since2026/" data-home><span class="n"><svg class="torii" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5c3 1.4 17 1.4 20 0M4.5 9.5h15M6.5 9.5V21M17.5 9.5V21M12 6.2v3.3M5 13.2h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>回主頁</a></li>
   </ul>
   <button class="qnav-fab" id="qnav-fab" type="button" aria-expanded="false" aria-controls="qnav-list" aria-label="快速導覽">
@@ -861,13 +886,6 @@ footer { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
       <button class="btn ghost" id="modal-close" type="button">關閉</button>
     </div>
     <div class="tools">
-      <div class="days dd" id="days">
-        <button class="btn ghost" id="day-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="day-opts" title="切換日期">
-          <span id="day-label">第一日</span>
-          <svg class="dd-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="dd-list" id="day-opts" hidden><p class="dd-title">切換日期</p></div>
-      </div>
       <div class="layers dd" id="layers">
         <button class="btn ghost layer-toggle" id="layer-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="layer-opts" title="切換地圖樣式">
           <span id="layer-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></svg></span><span id="layer-label">彩色地圖</span>
@@ -1133,8 +1151,10 @@ function renderPanel() {
       ${hasMap ? `<button class="btn" type="button" data-map="${cur}">路線預覽<small>地図</small></button>` : ""}
     </div>
     ${d.summary ? `<p class="day-sum">${esc(d.summary)}</p>` : ""}
+    ${WX_SPOTS[d.day] ? '<div class="wx" id="wx"></div>' : ""}
     ${d.tip ? `<p class="tip"><b>${esc(d.tip.label)}</b>${esc(d.tip.text)}</p>` : ""}
     <ol class="timeline">${rows}</ol>`;
+  if (typeof loadWx === "function") loadWx(d);
 }
 
 function select(i, focus) {
@@ -1153,6 +1173,59 @@ $("#tabs").addEventListener("keydown", ev => {
 $("#panel").addEventListener("click", ev => {
   const b = ev.target.closest("[data-map]"); if (b) openMap(+b.dataset.map);
 });
+
+
+/* --- 景點天氣：Open-Meteo（免費、不用金鑰），同一天的幾個地點一次查完。elev 是標高，山頂會自動換算氣溫 --- */
+const SENDAI = { n: "仙台市區", lat: 38.2682, lng: 140.8694, elev: 40 };
+const ZAO_TOWN = { n: "藏王溫泉街", lat: 38.1450, lng: 140.4400, elev: 880 };
+const WX_SPOTS = {
+  1: [SENDAI],
+  2: [SENDAI, { n: "松島", lat: 38.3704, lng: 141.0633, elev: 5 }],
+  3: [{ n: "山寺", lat: 38.3135, lng: 140.4343, elev: 130 }, ZAO_TOWN, { n: "地藏山頂站", lat: 38.1330, lng: 140.4330, elev: 1661 }],
+  4: [ZAO_TOWN, { n: "地藏山頂站", lat: 38.1330, lng: 140.4330, elev: 1661 }, { n: "藏王狐狸村", lat: 38.0920, lng: 140.5580, elev: 250 }],
+  5: [SENDAI]
+};
+const WMO = c => c === 0 ? ["晴", "☀️"] : c <= 2 ? ["晴時多雲", "🌤️"] : c === 3 ? ["陰", "☁️"] : c <= 48 ? ["霧", "🌫️"]
+  : c <= 57 ? ["毛毛雨", "🌦️"] : c <= 67 ? ["雨", "🌧️"] : c <= 77 ? ["雪", "❄️"] : c <= 82 ? ["陣雨", "🌦️"] : c <= 86 ? ["陣雪", "🌨️"] : ["雷雨", "⛈️"];
+const wxCache = {};
+const DAY_MS = 86400000;
+async function fetchWx(d) {
+  const spots = WX_SPOTS[d.day]; if (!spots) return null;
+  if (wxCache[d.day]) return wxCache[d.day];
+  const u = "https://api.open-meteo.com/v1/forecast?latitude=" + spots.map(p => p.lat).join(",") + "&longitude=" + spots.map(p => p.lng).join(",")
+    + "&elevation=" + spots.map(p => p.elev).join(",")
+    + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max"
+    + "&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=" + d.date + "&end_date=" + d.date;
+  const r = await fetch(u); if (!r.ok) throw new Error(r.status);
+  let j = await r.json(); if (!Array.isArray(j)) j = [j];
+  return (wxCache[d.day] = j.map((x, i) => ({ spot: spots[i], x: x.daily })));
+}
+function wxHtml(rows) {
+  return `<div class="wx-grid">` + rows.map(({ spot, x }) => {
+    const hi = x.temperature_2m_max[0], lo = x.temperature_2m_min[0];
+    if (hi == null) return `<div class="wx-c"><div class="wx-n">${esc(spot.n)}</div><div class="wx-d">沒有資料</div></div>`;
+    const [txt, ico] = WMO(x.weather_code[0]), p = x.precipitation_probability_max[0], sn = x.snowfall_sum[0], w = x.wind_speed_10m_max[0], g = x.wind_gusts_10m_max[0];
+    return `<div class="wx-c"><div class="wx-n">${esc(spot.n)}<i>標高 ${spot.elev.toLocaleString()} m</i></div>
+      <div class="wx-t"><b>${Math.round(hi)}°</b><span>/ ${Math.round(lo)}°</span><em aria-hidden="true">${ico}</em></div>
+      <div class="wx-d">${txt}${p != null ? " ・ 降水機率 " + p + "%" : ""}<br>${sn > 0 ? "降雪 " + (Math.round(sn * 10) / 10) + " cm ・ " : ""}風 ${Math.round(w)} m/s（陣風 ${Math.round(g)}）</div></div>`;
+  }).join("") + `</div>`;
+}
+async function loadWx(d) {
+  const box = $("#wx"); if (!box) return;
+  const days = Math.floor((new Date(d.date + "T00:00:00+09:00") - Date.now()) / DAY_MS);
+  if (days > 15) { box.innerHTML = `<h4>天氣預報</h4><p class="wx-msg">預報最多只開放 16 天內，約出發前 ${days - 15} 天後才看得到。</p>`; return; }
+  if (days < -1) { box.remove(); return; }
+  box.innerHTML = `<h4>天氣預報</h4><p class="wx-msg">載入中…</p>`;
+  const mine = cur;
+  try {
+    const rows = await fetchWx(d); if (mine !== cur || !rows) return;
+    box.innerHTML = `<h4>當日天氣預報<small>氣溫為當天最高／最低・已換算標高</small></h4>` + wxHtml(rows);
+  } catch (e) {
+    if (mine !== cur) return;
+    box.innerHTML = `<h4>天氣預報</h4><p class="wx-msg">暫時抓不到天氣。<button type="button" data-wxretry>再試一次</button></p>`;
+  }
+}
+$("#panel").addEventListener("click", ev => { if (ev.target.closest("[data-wxretry]")) loadWx(itinerary[cur]); });
 
 renderTabs(); renderPanel();
 
@@ -1271,102 +1344,9 @@ async function fetchRoadRoute(coords, token, M) {
   finally { clearTimeout(timer); }
 }
 
-
-/* ===== 匯出 Excel（.xlsx）：不依賴任何外部套件，在瀏覽器裡直接產生檔案 ===== */
-const CRC_T = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-const crc32 = u8 => { let c = -1; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
-function zipStore(files) {   // 不壓縮的 zip（xlsx 本質上就是 zip）
-  const enc = new TextEncoder(), chunks = [], central = []; let off = 0;
-  const u16 = n => [n & 255, (n >> 8) & 255], u32 = n => [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255];
-  files.forEach(f => {
-    const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
-    const head = Uint8Array.from([0x50, 0x4b, 3, 4, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), 0, 0]);
-    chunks.push(head, name, data);
-    central.push(Uint8Array.from([0x50, 0x4b, 1, 2, 20, 0, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...u32(off)]), name);
-    off += head.length + name.length + data.length;
-  });
-  const csize = central.reduce((a, c) => a + c.length, 0);
-  const end = Uint8Array.from([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(csize), ...u32(off), 0, 0]);
-  return new Blob([...chunks, ...central, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-}
-const xesc = v => String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const xcol = n => { let s = ""; for (n++; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
-function sheetXml(rows, widths) {
-  const cell = (v, r, c) => {
-    const ref = xcol(c) + (r + 1), st = r === 0 ? ' s="1"' : "";
-    if (v === "" || v == null) return `<c r="${ref}"${st}/>`;
-    if (typeof v === "number") return `<c r="${ref}"${st}><v>${v}</v></c>`;
-    return `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
-  };
-  const last = xcol(widths.length - 1) + rows.length;
-  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-    + '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
-    + '<cols>' + widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("") + '</cols>'
-    + '<sheetData>' + rows.map((row, r) => `<row r="${r + 1}">` + row.map((v, c) => cell(v, r, c)).join("") + '</row>').join("") + '</sheetData>'
-    + `<autoFilter ref="A1:${last}"/></worksheet>`;
-}
-function buildWorkbook(sheets) {
-  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', NS = 'http://schemas.openxmlformats.org/';
-  const files = [
-    { name: "[Content_Types].xml", data: X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("") + '</Types>' },
-    { name: "_rels/.rels", data: X + `<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
-    { name: "xl/workbook.xml", data: X + `<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheets>` + sheets.map((s, i) => `<sheet name="${xesc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("") + '</sheets></workbook>' },
-    { name: "xl/_rels/workbook.xml.rels", data: X + `<Relationships xmlns="${NS}package/2006/relationships">` + sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("") + `<Relationship Id="rId${sheets.length + 1}" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
-    { name: "xl/styles.xml", data: X + `<styleSheet xmlns="${NS}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Microsoft JhengHei"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Microsoft JhengHei"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF2C426F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` },
-    ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(s.rows, s.widths) }))
-  ];
-  return zipStore(files);
-}
-function exportXlsx() {
-  const days = [["日期", "第幾日", "星期", "當日主題", "時間", "項目", "分類", "備註", "景點說明", "小提醒", "緯度", "經度", "地圖搜尋字", "資料來源"]];
-  const stay = [["日期", "第幾日", "星期", "當晚住宿", "當日概要"]];
-  itinerary.forEach(d => {
-    stay.push([d.date, "第" + ZH[d.day] + "日", d.wd, d.hotel || "", d.summary || ""]);
-    d.events.forEach(e => days.push([d.date, "第" + ZH[d.day] + "日", d.wd, d.title, e.t || "", e.name || "", e.tag || "", e.note || "", e.desc || "",
-      (e.tips || []).concat((e.eat || []).map(x => "吃：" + x), (e.shop || []).map(x => "買：" + x)).join("\n"),
-      e.pos ? e.pos[0] : "", e.pos ? e.pos[1] : "", e.q || "", e.src || ""]));
-  });
-  const blob = buildWorkbook([
-    { name: "每日行程", rows: days, widths: [12, 8, 6, 16, 14, 28, 8, 30, 46, 46, 10, 11, 30, 30] },
-    { name: "住宿", rows: stay, widths: [12, 8, 6, 26, 56] }
-  ]);
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "仙台冬之旅2026_行程.xlsx";
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}
-$("#export-xlsx").addEventListener("click", exportXlsx);
-
-const MAPLIB = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl";
-let mapLibPromise = null;
-function loadMapLib() {
-  if (typeof maplibregl !== "undefined") return Promise.resolve();
-  if (!mapLibPromise) mapLibPromise = new Promise((res, rej) => {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = MAPLIB + ".css"; document.head.appendChild(l);
-    const sc = document.createElement("script"); sc.src = MAPLIB + ".js";
-    sc.onload = () => res(); sc.onerror = () => { mapLibPromise = null; sc.remove(); l.remove(); rej(new Error("maplibre")); };
-    document.head.appendChild(sc);
-  });
-  return mapLibPromise;
-}
-window.addEventListener("load", () => setTimeout(() => loadMapLib().catch(() => {}), 1500));   // 背景預載：不拖慢首頁，也讓第一次開地圖不用等
-function renderDaySwitch(cur) {   // 地圖頁內直接切換日期（下拉選單，跟地圖樣式、交通方式同一種）
-  $("#day-label").textContent = `第${ZH[itinerary[cur].day]}日`;
-  $("#day-opts").innerHTML = '<p class="dd-title">切換日期</p>' + itinerary.map((x, k) => {
-    if (!pins(x).length) return "";
-    const { m, d: dd } = md(x);
-    return `<button class="btn ghost opt" type="button" data-goday="${k}" aria-pressed="${k === cur}"><span class="opt-ico"><b>${x.day}</b></span><span class="opt-sep"></span><span class="opt-label">第${ZH[x.day]}日　${m}/${dd}（${esc(x.wd)}）</span></button>`;
-  }).join("");
-}
-$("#day-opts").addEventListener("click", ev => {
-  const b = ev.target.closest("[data-goday]"); if (!b) return;
-  setDD("day", false);
-  if (b.getAttribute("aria-pressed") === "true") return;
-  openMap(+b.dataset.goday);
-});
 function openMap(i) {
   const d = itinerary[i], p = pins(d);
-  const wasOpen = $("#modal").classList.contains("open");
-  if (!wasOpen) lastFocus = document.activeElement;
-  renderDaySwitch(i);
+  lastFocus = document.activeElement;
   $("#modal-title").textContent = `第${ZH[d.day]}日 路線預覽`;
   { const { m, d: dd } = md(d);
     $("#modal-kicker").textContent = `DAY ${d.day} ・ ${m}月${dd}日（${d.wd}）`;
@@ -1377,15 +1357,9 @@ function openMap(i) {
   $("#modal").classList.add("open");
   $("#modal .sheet").scrollTop = 0;
   document.body.style.overflow = "hidden";
-  if (!wasOpen) $("#modal-close").focus();
+  $("#modal-close").focus();
 
-  if (typeof maplibregl === "undefined") {   // 地圖元件還沒載入完 → 顯示載入中，載入後自動接著開
-    $("#map").innerHTML = '<p class="map-error">地圖載入中…</p>'; $("#stops").innerHTML = "";
-    loadMapLib().then(() => { if ($("#modal").classList.contains("open")) openMap(i); })
-      .catch(() => { $("#map").innerHTML = '<p class="map-error">地圖元件載入失敗，請確認網路後重新整理。你仍可用右上方按鈕在 Google Maps 開啟路線。</p>'; });
-    return;
-  }
-  let ok = true;
+  let ok = typeof maplibregl !== "undefined";
   try { if (ok && !maplibregl.supported()) ok = false; } catch (e) {}
   if (!ok) {
     $("#map").innerHTML = '<p class="map-error">地圖元件載入失敗（或此裝置不支援 WebGL），請確認網路後重新整理。你仍可用右上方按鈕在 Google Maps 開啟路線。</p>';
@@ -1571,23 +1545,21 @@ function setDD(id, open) {
   const t = $("#" + id + "-toggle"), o = $("#" + id + "-opts");
   const v = open === undefined ? o.hidden : open;
   o.hidden = !v; t.setAttribute("aria-expanded", String(v));
-  if (v) ["layer", "mode", "day"].filter(x => x !== id).forEach(x => setDD(x, false));
+  if (v) ["layer", "mode"].filter(x => x !== id).forEach(x => setDD(x, false));
 }
 const toggleLayers = open => setDD("layer", open);
 $("#layer-toggle").addEventListener("click", () => setDD("layer"));
 $("#mode-toggle").addEventListener("click", () => setDD("mode"));
-$("#day-toggle").addEventListener("click", () => setDD("day"));
 document.querySelectorAll("[data-base]").forEach(b => b.addEventListener("click", () => { setBase(b.dataset.base); toggleLayers(false); }));
 document.addEventListener("click", ev => {
   if (!ev.target.closest("#layers")) setDD("layer", false);
   if (!ev.target.closest("#modes")) setDD("mode", false);
-  if (!ev.target.closest("#days")) setDD("day", false);
 });
 document.addEventListener("keydown", ev => {
   const open = $("#modal").classList.contains("open");
   if (!open) return;
   if (ev.key === "Escape") {   // 有選單展開時，先收選單；再按一次才關地圖
-    if (!$("#layer-opts").hidden || !$("#mode-opts").hidden || !$("#day-opts").hidden) { setDD("layer", false); setDD("mode", false); setDD("day", false); } else closeMap();
+    if (!$("#layer-opts").hidden || !$("#mode-opts").hidden) { setDD("layer", false); setDD("mode", false); } else closeMap();
     return;
   }
   if (ev.key === "Tab") {   // 簡易 focus trap
