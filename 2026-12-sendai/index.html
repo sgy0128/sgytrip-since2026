@@ -368,6 +368,9 @@
   .pin { cursor: pointer; }
   .pop a { color: var(--ai); }
   .deals .tips a { color: var(--ai); white-space: nowrap; }
+  .deal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .deal-col { display: grid; gap: 16px; min-width: 0; }
+  @media (max-width: 640px) { .deal-cols { display: flex; flex-direction: column; } .deal-col { display: contents; } .dc1 { order: 1; } .dc2 { order: 2; } .dc3 { order: 3; } .dc4 { order: 4; } }
   .map-error { padding: 24px; text-align: center; color: var(--shu); }
 
   /* ---------- 手機版 ---------- */
@@ -856,8 +859,9 @@ footer span{background:none}
   <!-- ============ 伍 優惠・特價 ============ -->
   <section aria-labelledby="h-deals" class="deals">
     <h2 class="sec-h" id="h-deals"><span class="num">伍</span>お買い物<small>優惠券・特價</small></h2>
-    <div class="grid prep">
-      <div class="card">
+    <div class="deal-cols">
+      <div class="deal-col">
+      <div class="card dc1">
         <h3>折扣商店・藥妝</h3>
         <ul class="tips">
           <li><span class="day">免稅10%</span><span><b>唐吉訶德</b>：未稅滿 10,000 日圓再 5%、滿 30,000 日圓最高 7%。<a href="https://japanportal.donki-global.com/coupon/cp001_zhtw.html" target="_blank" rel="noopener">優惠券頁面 ↗</a></span></li>
@@ -867,23 +871,7 @@ footer span{background:none}
           <li><span class="day">5–9%</span><span><b>科摩思藥妝</b>（到 12/31）<a href="https://www.fun-japan.jp/tw/light-coupons/13" target="_blank" rel="noopener">優惠券頁面 ↗</a></span></li>
         </ul>
       </div>
-      <div class="card">
-        <h3>百貨・雜貨・服飾</h3>
-        <ul class="tips">
-          <li><span class="day">5%</span><span><b>西武・SOGO</b>：單筆未稅滿 1,000 日圓，到 12/31。<a href="https://www.fun-japan.jp/tw/light-coupons/29" target="_blank" rel="noopener">優惠券頁面 ↗</a></span></li>
-          <li><span class="day">5%</span><span><b>中川政七商店</b>（到 12/31）<a href="https://www.fun-japan.jp/tw/light-coupons/10" target="_blank" rel="noopener">優惠券頁面 ↗</a></span></li>
-          <li><span class="day">10%</span><span><b>AOKI</b>（長期，另加免稅 10%）<a href="https://www.fun-japan.jp/tw/light-coupons/33" target="_blank" rel="noopener">優惠券頁面 ↗</a></span></li>
-          <li><span class="day">10%</span><span><b>ORIHICA</b>（長期，另加免稅 10%）<a href="https://www.fun-japan.jp/tw/light-coupons/36" target="_blank" rel="noopener">優惠券頁面 ↗</a></span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>特價・活動</h3>
-        <ul class="tips">
-          <li><span class="day">整理</span><span>各店優惠券總整理（含期限更新）。<a href="https://www.fun-japan.jp/tw/articles/14664" target="_blank" rel="noopener">fun-japan ↗</a></span></li>
-          <li><span class="day">1月</span><span>仙台泉 Premium Outlets：1/2 起新春特賣・福袋，1/16 起冬季特價（本次行程之後）。<a href="https://iko-yo.net/facilities/4691/news/116976" target="_blank" rel="noopener">活動資訊 ↗</a></span></li>
-        </ul>
-      </div>
-      <div class="card">
+      <div class="card dc4">
         <h3>使用小提醒</h3>
         <ul class="tips">
           <li><span class="day">結帳前</span><span>優惠券要在付款前出示，結帳後多半不能補。</span></li>
@@ -891,6 +879,27 @@ footer span{background:none}
           <li><span class="day">不適用</span><span>酒類、菸品、部分名牌與特價品常不適用。</span></li>
           <li><span class="day">分店</span><span>優惠券頁面沒標仙台是否有分店，出發前請在各頁面確認。</span></li>
         </ul>
+      </div>
+      </div>
+      <div class="deal-col">
+      <div class="card dc2">
+        <h3>服飾・戶外</h3>
+        <ul class="tips">
+          <li><span class="day">北臉</span><span><b>THE NORTH FACE / HELLY HANSEN</b>：S-PAL 仙台東館 4 樓，平日 10:00–20:00、週五六到 21:00。<a href="https://www.google.com/maps/search/?api=1&query=THE%20NORTH%20FACE%20HELLY%20HANSEN%20%E3%82%A8%E3%82%B9%E3%83%91%E3%83%AB%E4%BB%99%E5%8F%B0" target="_blank" rel="noopener">地圖 ↗</a></span></li>
+          <li><span class="day">日系</span><span><b>URBAN RESEARCH DOORS・FREAK'S STORE・EDIFICE</b>：S-PAL 東館 3 樓。<a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%82%B9%E3%83%91%E3%83%AB%E4%BB%99%E5%8F%B0%20URBAN%20RESEARCH%20DOORS" target="_blank" rel="noopener">地圖 ↗</a></span></li>
+          <li><span class="day">PARCO</span><span><b>仙台 PARCO／PARCO2</b>：西口步行約 3 分鐘，10:00–20:00；PARCO2 在地鐵仙台站南 2 出口直結。<a href="https://www.google.com/maps/search/?api=1&query=%E4%BB%99%E5%8F%B0PARCO" target="_blank" rel="noopener">地圖 ↗</a></span></li>
+          <li><span class="day">選物</span><span><b>BEAMS 仙台</b>：一番町 3-6-1，地鐵廣瀨通站步行約 3 分鐘。<a href="https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%BC%E3%83%A0%E3%82%B9%20%E4%BB%99%E5%8F%B0" target="_blank" rel="noopener">地圖 ↗</a></span></li>
+          <li><span class="day">百貨</span><span><b>藤崎本店・仙台三越</b>：一番町；三越 10:00–19:30。<a href="https://www.google.com/maps/search/?api=1&query=%E4%BB%99%E5%8F%B0%E4%B8%89%E8%B6%8A" target="_blank" rel="noopener">地圖 ↗</a></span></li>
+          <li><span class="day">時機</span><span>Day 1 晚（S-PAL 週二只到 20:00）先看北臉；Day 4 晚餐後（週五到 21:00）慢慢逛；Day 5 早上補逛 BEAMS／百貨。</span></li>
+        </ul>
+      </div>
+      <div class="card dc3">
+        <h3>特價・活動</h3>
+        <ul class="tips">
+          <li><span class="day">整理</span><span>各店優惠券總整理（含期限更新）。<a href="https://www.fun-japan.jp/tw/articles/14664" target="_blank" rel="noopener">fun-japan ↗</a></span></li>
+          <li><span class="day">1月</span><span>仙台泉 Premium Outlets：1/2 起新春特賣・福袋，1/16 起冬季特價（本次行程之後）。<a href="https://iko-yo.net/facilities/4691/news/116976" target="_blank" rel="noopener">活動資訊 ↗</a></span></li>
+        </ul>
+      </div>
       </div>
     </div>
   </section>
